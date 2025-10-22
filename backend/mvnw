@@ -1,0 +1,216 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Licensed to the Apache Software Foundation (ASF) under one
+# or more contributor license agreements.  See the NOTICE file
+# distributed with this work for additional information
+# regarding copyright ownership.  The ASF licenses this file
+# to you under the Apache License, Version 2.0 (the
+# "License"); you may not use this file except in compliance
+# with the License.  You may obtain a copy of the License at
+#
+#    https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing,
+# software distributed under the License is distributed on an
+# "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+# KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations
+# under the License.
+# ----------------------------------------------------------------------------
+
+# ----------------------------------------------------------------------------
+# Maven Start Up Script
+#
+# Required ENV vars:
+# ------------------
+#   JAVA_HOME - location of a JDK home dir
+#
+# Optional ENV vars
+# -----------------
+#   MAVEN_OPTS - parameters passed to the Java VM when running Maven
+#     e.g. -Xms256m -Xmx512m
+#   MAVEN_SKIP_RC - flag to disable loading of mavenrc_pre and mavenrc_post files
+# ----------------------------------------------------------------------------
+
+# Run with debug if MAVEN_DEBUG is set to true
+if [ "${MAVEN_DEBUG}" = "true" ]; then
+  MAVEN_DEBUG_OPTS="-Xdebug -Xrunjdwp:transport=dt_socket,server=y,suspend=y,address=8000"
+fi
+
+MAVEN_PROJECT_BASE_DIR_PATH=$(cd "$(dirname "$0")" && pwd)
+
+MAVEN_HOME_CANDIDATE_PATH="${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/maven"
+
+if [ -d "${MAVEN_HOME_CANDIDATE_PATH}" ]; then
+  MAVEN_HOME="${MAVEN_HOME_CANDIDATE_PATH}"
+else
+  MAVEN_HOME=
+fi
+
+MAVEN_OPTS_CANDIDATE_PATH="${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/jvm.config"
+
+if [ -f "${MAVEN_OPTS_CANDIDATE_PATH}" ]; then
+  MAVEN_OPTS="$(cat "${MAVEN_OPTS_CANDIDATE_PATH}") ${MAVEN_OPTS}"
+fi
+
+# shellcheck disable=SC2034
+MAVEN_CMD_LINE_ARGS="$@"
+
+if [ -z "${MAVEN_SKIP_RC}" ]; then
+  if [ -f .mvn/mavenrc_pre ]; then
+    # shellcheck disable=SC1091
+    . .mvn/mavenrc_pre
+  fi
+fi
+
+if [ -z "${MAVEN_HOME}" ]; then
+  MVNW_VERBOSE=false
+  if [ "$1" = "-v" ] || [ "$1" = "--verbose" ]; then
+    MVNW_VERBOSE=true
+  fi
+
+  MAVEN_WRAPPER_JAR_PATH="${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/maven-wrapper.jar"
+
+  if [ ! -f "${MAVEN_WRAPPER_JAR_PATH}" ]; then
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER BEGIN -----"
+    printf "%s\n" "The Aether Wagon that is used by the Maven Wrapper is not available in the local repository."
+    printf "%s\n" "The following command will be executed to download it:"
+    printf "%s\n" ""
+    printf "%s\n" "  curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-provider-api/3.5.3/wagon-provider-api-3.5.3.jar -o \"${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-provider-api.jar\""
+    printf "%s\n" "  curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-file/3.5.3/wagon-file-3.5.3.jar -o \"${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-file.jar\""
+    printf "%s\n" "  curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-http-shared/3.5.3/wagon-http-shared-3.5.3.jar -o \"${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-http-shared.jar\""
+    printf "%s\n" "  curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-http/3.5.3/wagon-http-3.5.3.jar -o \"${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-http.jar\""
+    printf "%s\n" ""
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER END -----"
+    printf "%s\n" ""
+    mkdir -p "${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper"
+    curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-provider-api/3.5.3/wagon-provider-api-3.5.3.jar -o "${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-provider-api.jar"
+    curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-file/3.5.3/wagon-file-3.5.3.jar -o "${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-file.jar"
+    curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-http-shared/3.5.3/wagon-http-shared-3.5.3.jar -o "${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-http-shared.jar"
+    curl -L https://repo.maven.apache.org/maven2/org/apache/maven/wagon/wagon-http/3.5.3/wagon-http-3.5.3.jar -o "${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/wagon-http.jar"
+  fi
+
+  MAVEN_WRAPPER_PROPERTIES_PATH="${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/maven-wrapper.properties"
+
+  if [ ! -f "${MAVEN_WRAPPER_PROPERTIES_PATH}" ]; then
+    printf "%s\n" ""
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER BEGIN -----"
+    printf "%s\n" "The file maven-wrapper.properties is missing."
+    printf "%s\n" "The following command will be executed to create it:"
+    printf "%s\n" ""
+    printf "%s\n" "  java -cp \"${MAVEN_WRAPPER_JAR_PATH}\" org.apache.maven.wrapper.MavenWrapperExecutor -v"
+    printf "%s\n" ""
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER END -----"
+    printf "%s\n" ""
+    java -cp "${MAVEN_WRAPPER_JAR_PATH}" org.apache.maven.wrapper.MavenWrapperExecutor -v
+  fi
+
+  if [ "${MVNW_VERBOSE}" = "true" ]; then
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER BEGIN -----"
+    printf "%s\n" "The following command will be executed to download the Maven distribution:"
+    printf "%s\n" ""
+    printf "%s\n" "  java -Dmaven.multiModuleProjectDirectory=\"${MAVEN_PROJECT_BASE_DIR_PATH}\" -cp \"${MAVEN_WRAPPER_JAR_PATH}\" org.apache.maven.wrapper.MavenWrapperExecutor -Dwrapper.fork.id=wrapper -Dwrapper.properties=\"${MAVEN_WRAPPER_PROPERTIES_PATH}\" org.apache.maven.wrapper.WrapperExecutor prepare"
+    printf "%s\n" ""
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER END -----"
+    printf "%s\n" ""
+    java -Dmaven.multiModuleProjectDirectory="${MAVEN_PROJECT_BASE_DIR_PATH}" -cp "${MAVEN_WRAPPER_JAR_PATH}" org.apache.maven.wrapper.MavenWrapperExecutor -Dwrapper.fork.id=wrapper -Dwrapper.properties="${MAVEN_WRAPPER_PROPERTIES_PATH}" org.apache.maven.wrapper.WrapperExecutor prepare
+  else
+    java -Dmaven.multiModuleProjectDirectory="${MAVEN_PROJECT_BASE_DIR_PATH}" -cp "${MAVEN_WRAPPER_JAR_PATH}" org.apache.maven.wrapper.MavenWrapperExecutor -Dwrapper.fork.id=wrapper -Dwrapper.properties="${MAVEN_WRAPPER_PROPERTIES_PATH}" org.apache.maven.wrapper.WrapperExecutor prepare > /dev/null 2>&1
+  fi
+
+  if [ $? -ne 0 ]; then
+    printf "%s\n" ""
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER BEGIN -----"
+    printf "%s\n" "The Maven distribution could not be downloaded."
+    printf "%s\n" "The following command was executed:"
+    printf "%s\n" ""
+    printf "%s\n" "  java -Dmaven.multiModuleProjectDirectory=\"${MAVEN_PROJECT_BASE_DIR_PATH}\" -cp \"${MAVEN_WRAPPER_JAR_PATH}\" org.apache.maven.wrapper.MavenWrapperExecutor -Dwrapper.fork.id=wrapper -Dwrapper.properties=\"${MAVEN_WRAPPER_PROPERTIES_PATH}\" org.apache.maven.wrapper.WrapperExecutor prepare"
+    printf "%s\n" ""
+    printf "%s\n" "----- MAVEN WRAPPER SCRIPT HELPER END -----"
+    printf "%s\n" ""
+    exit 1
+  fi
+
+  MAVEN_HOME="${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/maven"
+fi
+
+if [ -z "${JAVA_HOME}" ]; then
+  # Fallback to JAVA_HOME from 'java_home' command for macOS
+  if [ "$(uname -s)" = "Darwin" ]; then
+    export JAVA_HOME
+    JAVA_HOME=$(/usr/libexec/java_home)
+  fi
+fi
+
+if [ -z "${JAVA_HOME}" ]; then
+  # Fallback to JAVA_HOME from 'update-java-alternatives' command for Debian derivatives
+  if [ -x /usr/sbin/update-java-alternatives ]; then
+    # shellcheck disable=SC2046
+    export JAVA_HOME
+    JAVA_HOME=$(dirname "$(dirname "$(update-java-alternatives -l | head -n 1 | cut -d ' ' -f 3)")")
+  fi
+fi
+
+if [ -z "${JAVA_HOME}" ]; then
+  # Fallback to JAVA_HOME from 'archlinux-java' command for Arch Linux
+  if [ -x /usr/sbin/archlinux-java ]; then
+    # shellcheck disable=SC2046
+    export JAVA_HOME
+    JAVA_HOME=$(archlinux-java status | head -n 1 | cut -d ' ' -f 1)
+  fi
+fi
+
+if [ -z "${JAVA_HOME}" ]; then
+  # Fallback to JAVA_HOME from 'java' command
+  resolved_java_cmd=$(which java 2>/dev/null)
+  if [ -n "${resolved_java_cmd}" ]; then
+    # Follow symlinks
+    while [ -h "${resolved_java_cmd}" ]; do
+      ls_res=$(ls -ld "${resolved_java_cmd}")
+      # e.g. "/path/to/java -> /path/to/another/java"
+      link_target=$(echo "${ls_res}" | sed -e 's/.* -> //')
+      if [ "$(echo "${link_target}" | cut -c1)" = "/" ]; then
+        resolved_java_cmd="${link_target}"
+      else
+        resolved_java_cmd="$(dirname "${resolved_java_cmd}")/${link_target}"
+      fi
+    done
+    # Get parent of parent of bin directory
+    resolved_java_cmd_dir=$(dirname "${resolved_java_cmd}")
+    resolved_java_cmd_dir_parent=$(dirname "${resolved_java_cmd_dir}")
+    if [ -d "${resolved_java_cmd_dir_parent}" ]; then
+      export JAVA_HOME
+      JAVA_HOME="${resolved_java_cmd_dir_parent}"
+    fi
+  fi
+fi
+
+if [ -z "${JAVA_HOME}" ]; then
+  printf "%s\n" "Error: JAVA_HOME is not set and could not be found."
+  exit 1
+fi
+
+if [ -z "${JAVA_CMD}" ]; then
+  if [ -x "${JAVA_HOME}/bin/java" ]; then
+    JAVA_CMD="${JAVA_HOME}/bin/java"
+  else
+    printf "%s\n" "Error: JAVA_HOME is not valid; could not find java executable."
+    exit 1
+  fi
+fi
+
+"${JAVA_CMD}" \
+  ${MAVEN_DEBUG_OPTS} \
+  ${MAVEN_OPTS} \
+  -Dmaven.multiModuleProjectDirectory="${MAVEN_PROJECT_BASE_DIR_PATH}" \
+  -Dmaven.home="${MAVEN_HOME}" \
+  -classpath "${MAVEN_PROJECT_BASE_DIR_PATH}/.mvn/wrapper/maven-wrapper.jar" \
+  org.apache.maven.wrapper.MavenWrapperMain \
+  "$@"
+
+if [ -z "${MAVEN_SKIP_RC}" ]; then
+  if [ -f .mvn/mavenrc_post ]; then
+    # shellcheck disable=SC1091
+    . .mvn/mavenrc_post
+  fi
+fi
